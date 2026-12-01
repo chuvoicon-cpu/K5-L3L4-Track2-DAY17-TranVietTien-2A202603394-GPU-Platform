@@ -1,0 +1,67 @@
+app:
+  name: LogiX-VN Parcel Classifier
+  one_line: Giả định phân loại một ảnh kiện hàng mỗi request cho 100 trạm camera.
+load:
+  peak_rps: 3000
+  peak_to_avg: 10
+  slo_p95_ms: 200
+  assumption_why: Kịch bản giả định từ 1 lên 100 trạm, mỗi trạm peak 30 ảnh/s, trung
+    bình toàn hệ thống 300 ảnh/s.
+tiers:
+- kind: Deployment
+  load_share: 1
+  target_util: 0.7
+  replicas_min: 2
+  scale_signal: queue_depth
+  name: preprocess
+  bound: cpu
+  per_replica_rps: 500
+  replicas_peak: 9
+  latency_s: 0.01
+  in_flight: 30
+  cold_start_s: 2
+  gpu:
+    type: none
+    per_replica: 0
+    sharing: none
+- kind: Deployment
+  load_share: 1
+  target_util: 0.7
+  replicas_min: 2
+  scale_signal: queue_depth
+  name: classifier
+  bound: gpu
+  per_replica_rps: 1918.694732366696
+  replicas_peak: 3
+  latency_s: 0.05
+  in_flight: 150
+  cold_start_s: 0.35330863899980613
+  gpu:
+    type: T4
+    per_replica: 1
+    sharing: dedicated
+evidence:
+  from_s1:
+    X_gpu_img_s: 2740.992474809566
+    T_cold_s: 0.35330863899980613
+  from_s2:
+    queue_policy_p95_wait_s: 2
+    cpu_policy_p95_wait_s: 166
+cost:
+  gpu_hour_usd: 0.5
+  gpu_hours_per_day_min: 48
+  gpu_hours_per_day_peak: 72
+  usd_per_1k_requests: 0.0009645061728395062
+failure_modes:
+- what: Ảnh từ camera hỏng hoặc quá lớn
+  detect: decode_error_rate và input_bytes
+  respond: Giới hạn dung lượng, đưa ảnh lỗi vào dead-letter queue
+- what: Model tải lỗi hoặc GPU OOM
+  detect: readiness thất bại, restart_count, GPU memory
+  respond: Giữ pod cũ Ready, rollback model, giới hạn batch
+- what: Retry làm một kiện bị phân loại nhiều lần
+  detect: duplicate parcel_id và retry_rate
+  respond: Idempotency key parcel_id, ack sau khi lưu kết quả
+- what: Burst camera vượt khả năng GPU
+  detect: oldest_message_age và queue_depth
+  respond: Scale theo backlog, giới hạn hàng đợi, trả backpressure
