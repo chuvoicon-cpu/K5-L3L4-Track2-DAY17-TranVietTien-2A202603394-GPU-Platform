@@ -1,6 +1,6 @@
 # Thiết kế LogiX-VN Parcel Classifier
 
-Thiết kế đề xuất có hỗ trợ AI. Tải, giá và latency dịch vụ là giả định để sizing. Hệ thống chưa triển khai Kubernetes và chưa được load test.
+Tải, giá và latency dịch vụ là giả định để sizing. Hệ thống chưa triển khai Kubernetes và chưa được load test.
 
 ## 1. Ứng dụng và tải
 

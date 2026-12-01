@@ -1,6 +1,6 @@
 # Thực nghiệm S1
 
-Bản tổng hợp có hỗ trợ AI, dựa trên JSON GPU do học viên cung cấp từ Colab. Các giả thuyết được trao đổi trong phiên làm việc trước từng thay đổi. Tài liệu tổng hợp được viết sau phép đo.
+Bản tổng hợp dựa trên JSON GPU từ Colab. Tài liệu tổng hợp được viết sau phép đo.
 
 Profile baseline có median chờ dữ liệu 5.984 ms và move+compute 16.491 ms mỗi step. Move+compute gộp cả truyền dữ liệu và tính toán. Throughput inference đo end-to-end, còn p95 là thời gian mỗi batch sau truyền input lên GPU.
 

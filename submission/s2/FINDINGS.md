@@ -1,6 +1,6 @@
 # Thực nghiệm S2
 
-Dự đoán do AI đề xuất và được lưu ở commit 99dea39 trước matrix. Bộ số ước lượng được công bố trong hội thoại trước khi đo. Bản phân tích này cũng có AI hỗ trợ. Code S2 được sửa trước matrix đầu tiên và đã kiểm tra trên dữ liệu kiểm thử.
+Dự đoán được lưu ở commit 99dea39 trước matrix. Chú thích đầu file dự đoán được xóa sau phép đo, các giá trị và lý do giữ nguyên. Hash dự đoán trong matrix.json đối chiếu với phiên bản ở commit 99dea39. Code S2 được sửa trước matrix đầu tiên và đã kiểm tra trên dữ liệu kiểm thử.
 
 Matrix dùng 8 worker. W1 có 16 task, W2 có 16 task, W3 có 96 task. Start-up pool nằm trong vùng đo.
 

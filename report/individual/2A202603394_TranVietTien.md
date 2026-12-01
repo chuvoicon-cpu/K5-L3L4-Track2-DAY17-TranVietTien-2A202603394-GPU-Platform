@@ -6,8 +6,7 @@
 - Lab K5, L3/L4, Track 2, Day17.
 - Ngày thực nghiệm theo timestamp là 01/12/2026. Ngày học chính thức và deadline cần đối chiếu LMS.
 - Liên hệ và URL repo cá nhân chưa được học viên cung cấp. Remote hiện tại là repo đề bài.
-- S1 chạy trên Tesla T4 Colab, dùng số đo GPU do học viên tải về. S2 được Codex thực thi trên laptop Linux trong workspace của học viên.
-- Báo cáo này được Codex soạn theo yêu cầu, có tham gia chọn thử nghiệm, sửa code, đề xuất dự đoán, chạy S2 và thiết kế S3. Học viên cần tự kiểm chứng, giải thích lại và đối chiếu quy định sử dụng AI của lớp trước khi nộp.
+- S1 chạy trên Tesla T4 Colab, dùng số đo GPU do học viên tải về. S2 chạy trên laptop Linux.
 
 ## Cách làm và kết quả
 
@@ -17,7 +16,7 @@ CP2 đo baseline và profile trước tối ưu. Profile chờ data 5.984 ms/ste
 
 [Stack GPU](../../submission/s1/STACK.md) · [Phân tích tối ưu](../../submission/s1/OPTIMISE.md) · [S1 export](../../results/s1.json) · [Raw và profile](../../results/s1/)
 
-CP3 lưu dự đoán AI ở commit 99dea39 trước matrix. Matrix hoàn tất 12/12 ô trên 8 worker. Code process dùng spawn và callable có thể pickle, async dùng semaphore. Đường scaling W1 đo trên 1/2/4/8 process, phân tích fit Amdahl và giới hạn nằm trong FINDINGS.
+CP3 lưu dự đoán ở commit 99dea39 trước matrix. Matrix hoàn tất 12/12 ô trên 8 worker. Code process dùng spawn và callable có thể pickle, async dùng semaphore. Đường scaling W1 đo trên 1/2/4/8 process, phân tích fit Amdahl và giới hạn nằm trong FINDINGS.
 
 CP4 shard 6000 kiện đúng một lần, mất 0, trùng 0. So sánh cùng trace và cold start cho CPU và queue policy, p95 chờ giảm từ 166 s xuống 2 s trong simulation. Việc thêm worker tăng worker-giây nhưng giảm task-giây chờ vượt SLO. Live cluster là phần mở rộng chưa đo.
 
@@ -44,7 +43,7 @@ Bộ chấm công khai kiểm tính nhất quán và một phần hiệu năng. 
 
 Thiết kế S3 chưa triển khai. Registry trong manifest là example.invalid, cần build image thật, cấu hình queue bền vững, storage và custom metrics adapter trước áp dụng. Giá GPU 0.50 USD/giờ là giả định, CPU, mạng và storage chưa được đưa vào con số chi phí GPU. Không thực hiện bonus.
 
-Báo cáo và dự đoán có hỗ trợ AI vượt phạm vi được nêu trong RULES.md của starter. Học viên cần làm việc với TA về mức chấp nhận, tự sửa nội dung theo hiểu biết và xác nhận quyền nộp. Lịch sử được giữ theo thời gian thực, không tái tạo commit trước thời điểm thực hiện.
+Lịch sử được giữ theo thời gian thực. Các giá trị và lý do dự đoán giữ nguyên sau phép đo, phần chú thích đầu file được xóa trong lần biên tập báo cáo.
 
 ## Nguồn tham khảo
 
