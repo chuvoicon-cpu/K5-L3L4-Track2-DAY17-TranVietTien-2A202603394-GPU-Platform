@@ -1,0 +1,11 @@
+{
+  "source": "bench_infer64-workers2-amp-train-v2.json",
+  "gpu": "Tesla T4",
+  "valid": true,
+  "X_gpu_img_s": 2740.992474809566,
+  "batch": 64,
+  "p50_ms": 9.617982500230937,
+  "p95_ms": 13.615949149993867,
+  "T_cold_s": 0.35330863899980613,
+  "time": 1796129904.4914138
+}
