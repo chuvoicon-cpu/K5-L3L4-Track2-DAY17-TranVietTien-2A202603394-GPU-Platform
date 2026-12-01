@@ -1,0 +1,6 @@
+# Ước lượng do Codex đề xuất trước lần chạy matrix đầu tiên.
+# Học viên cần kiểm tra và khai việc dùng AI trong báo cáo.
+n_workers: 8
+w1_route_cost: {threads: 0.95, processes: 3.5, async: 1.0, why: "Python giữ GIL, process dùng nhiều lõi nhưng chịu overhead spawn."}
+w2_checksum: {threads: 3.0, processes: 2.5, async: 1.0, why: "Hash khối lớn nhả GIL, threads tránh overhead spawn, async gọi CPU đồng bộ."}
+w3_remote_call: {threads: 7.0, processes: 5.0, async: 7.5, why: "Chồng lấp thời gian chờ socket, process có thêm chi phí khởi tạo."}
