@@ -5,7 +5,7 @@
 - Học viên Trần Việt Tiến, MSSV 2A202603394.
 - Lab K5, L3/L4, Track 2, Day17.
 - Ngày thực nghiệm theo timestamp là 01/12/2026. Ngày học chính thức và deadline cần đối chiếu LMS.
-- Liên hệ và URL repo cá nhân chưa được học viên cung cấp. Remote hiện tại là repo đề bài.
+- Repo cá nhân [K5-L3L4-Track2-DAY17-TranVietTien-2A202603394-GPU-Platform](https://github.com/chuvoicon-cpu/K5-L3L4-Track2-DAY17-TranVietTien-2A202603394-GPU-Platform).
 - S1 chạy trên Tesla T4 Colab, dùng số đo GPU do học viên tải về. S2 chạy trên laptop Linux.
 
 ## Cách làm và kết quả
