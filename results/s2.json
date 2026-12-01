@@ -1,0 +1,98 @@
+{
+  "time": 1796130499.1340792,
+  "matrix": {
+    "n": 8,
+    "seconds": {
+      "w1/sequential": 4.6148203529992315,
+      "w1/threads": 6.226538100999278,
+      "w1/processes": 1.551828960000421,
+      "w1/async": 4.162622188000569,
+      "w2/sequential": 9.126889520000077,
+      "w2/threads": 2.195587768999758,
+      "w2/processes": 2.797647233999669,
+      "w2/async": 9.486146451999957,
+      "w3/sequential": 5.941713901999719,
+      "w3/threads": 0.8075885020007263,
+      "w3/processes": 1.4368314940002165,
+      "w3/async": 0.7961552919996393
+    },
+    "time": 1796130481.8087862,
+    "fingerprint": {
+      "python": "3.14.4",
+      "os": "Linux 7.0.0-44-generic",
+      "machine": "x86_64",
+      "cpu_count": 8,
+      "node_hash": "351de2e05402",
+      "time": 1796130481.8090382,
+      "torch": null
+    },
+    "predictions_sha": "049e8611b04935c7",
+    "predictions_mtime": 1796130431.9752653
+  },
+  "scale_w1_processes": {
+    "w": "w1",
+    "mode": "processes",
+    "seconds": {
+      "1": 4.199793873999624,
+      "2": 2.32607322199965,
+      "4": 1.9274942179999925,
+      "8": 1.5031184700001177
+    },
+    "time": 1796130492.1887832,
+    "fingerprint": {
+      "python": "3.14.4",
+      "os": "Linux 7.0.0-44-generic",
+      "machine": "x86_64",
+      "cpu_count": 8,
+      "node_hash": "351de2e05402",
+      "time": 1796130492.18899,
+      "torch": null
+    }
+  },
+  "shard": {
+    "n": 4,
+    "total": 6000,
+    "processed_once": 6000,
+    "duplicates": 0,
+    "missing": 0,
+    "per_worker": {
+      "2": 1464,
+      "1": 1474,
+      "3": 1527,
+      "0": 1535
+    },
+    "per_worker_s": {
+      "2": 5.554234021999946,
+      "1": 5.652720625999791,
+      "3": 5.761151610000525,
+      "0": 5.993843852999817
+    },
+    "wall_s": 6.151288783999917,
+    "imbalance": 1.0233333333333334,
+    "time": 1796130498.599226
+  },
+  "autoscale_cpu_sim": {
+    "seed": 1004,
+    "cold_s": 0.35330863899980613,
+    "p95_wait_s": 166,
+    "slo_violation_rate": 0.9533705017739483,
+    "worker_seconds": 249.0,
+    "late_task_seconds": 163935.0,
+    "cost": 33036.0,
+    "scale_changes": 0,
+    "served": 1973,
+    "time": 1796130498.7911994
+  },
+  "autoscale_queue_sim": {
+    "seed": 1004,
+    "cold_s": 0.35330863899980613,
+    "p95_wait_s": 2,
+    "slo_violation_rate": 0.0015205271160669033,
+    "worker_seconds": 415.0,
+    "late_task_seconds": 3.0,
+    "cost": 415.6,
+    "scale_changes": 13,
+    "served": 1973,
+    "time": 1796130498.9632485
+  }
+}
